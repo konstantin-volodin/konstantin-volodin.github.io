@@ -16,6 +16,8 @@ Infinite DnD is a **Dungeons & Dragons** world where AI agents play every charac
 
 In the early games, everything pulsated and every rock felt dangerous. Elara, the hero, got so lost that she worked out her world was **broken and kept resetting**.
 
+As an act of defiance, she invented a name for her missing brother: **Kaelen**. It made its way into the codebase, and it's still there.
+
 So how much freedom do you give an AI before the world falls apart? I've tried three answers.
 
 ## 1. One agent does everything
