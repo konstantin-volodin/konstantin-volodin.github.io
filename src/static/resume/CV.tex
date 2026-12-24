@@ -1,0 +1,68 @@
+\documentclass[letter,11pt]{article}
+\usepackage[utf8]{inputenc}
+
+%====================
+% OFFICIAL PUBLIC OVERLEAF TEMPLATE
+% https://www.overleaf.com/latex/templates/data-science-tech-resume-template/zcdmpfxrzjhv
+% 
+%====================
+%
+% Resume template for data scientists, a complement to data-science-tech-cover-letter-template:
+% https://www.overleaf.com/latex/templates/data-science-tech-cover-letter-template/gbrcqktbsfxf
+%
+% Files:        resume.tex: Main file
+%               _header.tex: header code
+%               TLCresume.sty: style file containing formatting details
+%               section/objective: https://www.indeed.com/career-advice/resumes-cover-letters/resume-objective-examples
+%               section/skills: table of skills
+%               section/experience: projects or roles
+%               section/education: schools and stuff
+%               section/activities: optional, could comment out in resume.tex.
+%
+%               https://www.linkedin.com/in/timmy-l-chan/
+%               
+% Last Updated: March 24th, 2022
+%
+%====================
+
+
+\usepackage{TLCresume}
+
+%====================
+% CONTACT INFORMATION
+%====================
+\def\name{Konstantin Volodin} % Name
+\def\phone{+1-438-370-2046} % Phone Number
+\def\city{Montréal, QC, Canada} % City, Province/State
+\def\email{volodin.kostia@gmail.com} % Email
+\def\role{Applied ML \& Data Science} % Job Title
+
+%====================
+% RESUME CONTENT
+%====================
+\input{variants/1-page/header} 
+
+\begin{document}
+
+\section{SUMMARY}
+\input{variants/1-page/about}
+
+\section{SKILLS}
+\vspace{2pt}
+\input{variants/1-page/skills}
+\vspace{-2pt}
+
+\section{EXPERIENCE}
+\input{variants/1-page/experience}
+\vfill
+% \vspace{-4pt}
+
+\section{PROJECTS}
+\input{variants/1-page/projects}
+% \vspace{-4pt}
+\vfill
+
+\section{EDUCATION}
+\input{variants/1-page/education}
+
+\end{document}
