@@ -5,7 +5,7 @@ started: "2022-09"
 org: "McGill"
 tools: ["React", "Python", "Google Cloud"]
 site: "https://www.mono-sos.com/"
-image: "../../assets/images/mcgill-monkey.jpg"
+image: "./monkey-bridges.jpg"
 imageAlt: "The accident reporting page, with a photo of a monkey in the trees"
 ---
 

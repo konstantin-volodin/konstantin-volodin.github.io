@@ -5,7 +5,7 @@ started: "2019-05"
 org: "uOttawa"
 tools: ["Python", "Gurobi", "Django", "React"]
 repo: "https://github.com/konstantin-volodin/university-course-scheduling"
-image: "../../assets/images/workload-allocation.png"
+image: "./course-scheduling.png"
 imageAlt: "The model formulation beside the scheduling portal and its results"
 ---
 

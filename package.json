@@ -8,7 +8,7 @@
     "typecheck": "astro check",
     "preview": "astro preview",
     "test": "astro build && node --test",
-    "cv": "bash src/static/resume/build.sh"
+    "cv": "bash cv/build.sh"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

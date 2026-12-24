@@ -4,7 +4,7 @@ summary: "Scheduling surgeries when future demand is uncertain."
 started: "2020-12"
 org: "uOttawa"
 tools: ["Python", "Gurobi", "Linux cluster"]
-image: "../../assets/images/dynamic-knapsack.jpg"
+image: "./spine-surgery.jpg"
 imageAlt: "Part of the model formulation beside a chart of results"
 ---
 
