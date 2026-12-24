@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run dev` - dev server
 - `npm test` - run tests (Vitest)
 - `npm run typecheck` - TypeScript check (the build does not type-check)
+- `npm run cv` - rebuild the CV PDF (needs Docker)
 - `npm run build` - production build to `build/`
 - Deploys run from `.github/workflows/deploy.yml` on every push to `master`; PRs only run the checks and build
 
@@ -53,6 +54,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Resume / CV (LaTeX)
 
-- Source under `src/static/resume/`: `CV.tex` (1-page, primary) and `cv-two-page.tex`, `\input`-ing `variants/{1-page,2-page}/`, styled by `TLCresume.sty`. Build with `latexmk`/`pdflatex` (output `src/static/resume/build/`).
-- Served PDF is `public/cv.pdf` - copy the rebuilt PDF there to ship it.
-- `src/static/resume/variants/prompt_for_new_variants.MD` - spec for MLE/DS/OR variants; read before editing variants.
+- Source in `src/static/resume/`: `cv.tex` inputs `sections/*.tex`, styled by `TLCresume.sty`.
+- `npm run cv` builds it with Docker and writes the served PDF, `public/cv.pdf`. Commit both.

@@ -7,9 +7,6 @@
 
 \RequirePackage[T1]{fontenc} %  Font encoding https://texfaq.org/FAQ-why-inp-font
 \RequirePackage[default,semibold]{sourcesanspro}
-\RequirePackage[11pt]{moresize}
-\usepackage{anyfontsize}
-\RequirePackage{csquotes}
 
 % LINE SPACING
 \linespread{1.025}
@@ -24,8 +21,6 @@
 \definecolor{bodytext}{RGB}{50,50,50} % Slightly gray body text
 \AtBeginDocument{\color{bodytext}}
 
-
-
 % LINKS
 \RequirePackage{hyperref}
 \hypersetup{colorlinks=true,urlcolor=highlight}
@@ -33,7 +28,6 @@
 % BULLET POINTS
 \RequirePackage[inline]{enumitem}
 \setlength{\tabcolsep}{0in}
-
 
 % SECTION FORMATTING 
 \RequirePackage[nostruts]{titlesec}
@@ -52,14 +46,10 @@
 % BOLD COMMAND
 \newcommand{\skills}[1]{\textcolor{black}{\textbf{#1}}}
 
-% SUBTEXT
-\newcommand{\subtext}[1]{\textit{#1}\par\vspace{-.5em}}
-
 % SUMMARY PARAGRAPH
 \newcommand{\summaryparagraph}[1]{
     {\footnotesize\itshape\linespread{1}\selectfont #1\par}
 }
-
 
 % EXPERIENCE HEADER
 % \experienceheader{role}{org}{dates}{team (optional)}
@@ -76,12 +66,6 @@
     \fi
 }
 
-% EXPERIENCE SUB-ENTRY (for multiple positions under one role)
-% \experiencesubentry{company}{date}
-\newcommand{\experiencesubentry}[2]{%
-    {\small \textcolor{gray}{\textit{#1}} \hfill {\normalfont #2} \par\vspace{-.5em}}%
-}
-
 % tighter spacing than itemize
 \setlist[itemize]{align=parleft,left=0pt..1em}
 \newenvironment{zitemize}{
@@ -91,10 +75,3 @@
 
 % NO PAGE NUMBER
 \pagenumbering{gobble}
-
-% SUBFILES IMPORTING
-\RequirePackage{standalone}
-
-% FOR TEMPLATE FILLER
-\RequirePackage[english]{babel}
-\RequirePackage{blindtext}% Filler Text

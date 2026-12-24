@@ -1,3 +1,16 @@
+# CV
+
+`cv.tex` pulls in `sections/*.tex` and is styled by `TLCresume.sty`.
+
+With Docker running, from the repo root:
+
+```bash
+npm run cv
+```
+
+This builds the CV and copies it to `public/cv.pdf`, which the site serves at `/cv.pdf`.
+The first run downloads the LaTeX image (about 3 GB).
+
 # Note
 This template was originally designed by Timmy Chan (Creative Commons CC BY 4.0), I have made several edits, but its built upon his original work. So, full credit to him for this template.
 
