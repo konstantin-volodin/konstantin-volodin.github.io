@@ -27,9 +27,9 @@ One dungeon master told the story, voiced the characters and changed the world.
 - **What went wrong:** any action could spawn an enemy or a new place. Looking at a rock was a risk.
 - **Verdict:** too much freedom.
 
-## 2. Five agents
+## 2. More agents
 
-I split the work up. Separate agents played the characters, decided what happened, built the world, tracked quests and kept time.
+I split the work between five agents. They played the characters, decided what happened, built the world, tracked quests and kept time.
 
 - **What went wrong:** three of the five only did paperwork after each turn. Most of the effort went into recording the story, not making it better.
 - **Verdict:** more agents, same story.
