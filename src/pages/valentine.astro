@@ -1,0 +1,15 @@
+---
+import '../styles/valentine.css';
+import Head from '../components/Head.astro';
+import Valentine from '../components/Valentine';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title="Will you be my Valentine?" description="An important question." />
+  </head>
+  <body>
+    <Valentine client:only="react" />
+  </body>
+</html>

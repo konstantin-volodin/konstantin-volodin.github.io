@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import Head from '../components/Head.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  hue?: number;
+  home?: boolean;
+}
+const { title, description, hue, home } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head {title} {description} />
+    {[displayFont, sansFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
+    <script is:inline>
+      // Apply the saved or system color mode before paint to avoid a flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('kv.colorMode'); } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-content antialiased md:grid md:grid-cols-3">
+    <header style={hue !== undefined && `--hue: ${hue}`} class:list={[hue === undefined && 'panel-ink', "panel flex flex-col gap-16 bg-canvas p-8 text-content md:sticky md:top-0 md:h-dvh md:overflow-y-auto lg:p-12"]}>
+      <div class="flex items-center justify-between">
+        {!home && (
+          <a href="/" class="group flex items-center gap-2.5 transition-colors hover:text-accent">
+            <svg viewBox="0 0 24 24" class="size-5 transition-transform motion-safe:group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12H4m6-6-6 6 6 6"></path>
+            </svg>
+            All projects
+          </a>
+        )}
+        <div class="ml-auto"><ThemeToggle /></div>
+      </div>
+      <div><slot name="side" /></div>
+    </header>
+    <main class="md:col-span-2">
+      <slot />
+    </main>
+    <script>
+      import '../keyboard';
+    </script>
+  </body>
+</html>

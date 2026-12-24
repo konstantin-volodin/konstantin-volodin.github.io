@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Preloaded in Page.astro. `optional` never swaps fonts after the first paint, so text does not flicker. */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Instrument Sans Variable";
+  src: url("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: optional;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-content: var(--content);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: "Instrument Sans Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+}
+
+:root {
+  --ink: oklch(0.24 0.025 265);
+  --paper: #ffffff;
+
+  color-scheme: light;
+  --canvas: var(--paper);
+  --content: #1b1d24;
+  --muted: #5a5e6b;
+  --line: #dcdee5;
+  --accent: oklch(0.5 0.13 var(--hue, 265));
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: var(--ink);
+  --content: #ffffff;
+  --muted: oklch(0.8 0.02 265);
+  --line: oklch(0.36 0.025 265);
+  --accent: oklch(0.82 0.1 var(--hue, 265));
+}
+
+/* Project rows and the side panel take their colour from an inline --hue */
+.band {
+  --tint: oklch(0.95 0.035 var(--hue));
+  --accent: oklch(0.5 0.13 var(--hue));
+}
+
+.dark .band {
+  --tint: oklch(0.32 0.06 var(--hue));
+  --accent: oklch(0.82 0.1 var(--hue));
+}
+
+.band:is(:hover, :focus-visible) {
+  background-color: var(--tint);
+}
+
+.band:focus-visible {
+  outline-offset: -2px;
+}
+
+.panel {
+  --canvas: oklch(0.33 0.075 var(--hue));
+  --content: #ffffff;
+  --muted: oklch(0.87 0.03 var(--hue));
+  --line: oklch(0.55 0.07 var(--hue));
+  --accent: oklch(0.87 0.09 var(--hue));
+}
+
+/* No project colour on this page: neutral ink */
+.panel-ink {
+  --hue: 265;
+  --canvas: var(--ink);
+}
+
+/* Dark mode mirrors light mode: ink and paper swap sides */
+.dark .panel {
+  --canvas: oklch(0.4 0.1 var(--hue));
+}
+
+.dark .panel-ink {
+  --canvas: var(--paper);
+  --content: #1b1d24;
+  --muted: #5a5e6b;
+  --line: oklch(0.72 0.03 265);
+  --accent: oklch(0.5 0.13 265);
+}
+
+/* Screenshots are mostly white: take the glare off */
+.dark article img {
+  filter: brightness(0.9);
+}
+
+/* Scale the whole design with the screen: 16px on phones, about 20px at 1920px wide */
+html {
+  font-size: clamp(100%, 62.5% + 0.55vw, 175%);
+  /* Pages with and without a scrollbar get the same layout width */
+  scrollbar-gutter: stable;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .link,
+  .prose a {
+    @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  /* Rendered Markdown */
+  .prose {
+    @apply leading-relaxed;
+    > * + * { @apply mt-5; }
+    h2 { @apply mt-10 text-xl font-semibold tracking-tight; }
+    ul { @apply list-disc pl-5; }
+    ol { @apply list-decimal pl-5; }
+    code { @apply rounded bg-line px-1 py-0.5 text-[0.9em]; }
+    pre { @apply overflow-x-auto rounded-lg p-4 text-sm; }
+    pre code { @apply bg-transparent p-0; }
+  }
+}
