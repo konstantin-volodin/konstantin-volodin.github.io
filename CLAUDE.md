@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run typecheck` - TypeScript check (the build does not type-check)
 - `npm run cv` - rebuild the CV PDF (needs Docker)
 - `npm run build` - production build to `build/`
-- Deploys run from `.github/workflows/deploy.yml` on every push to `master`; PRs only run the checks and build
+- CI/CD (`.github/workflows/ci-cd.yml`): `test` and `build` run on every PR and push to `master`; `deploy` publishes to GitHub Pages from `master` only, once both pass
 
 ## Code style
 
