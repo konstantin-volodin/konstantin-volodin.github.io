@@ -38,10 +38,10 @@
 
 .dark {
   color-scheme: dark;
-  --canvas: #101116;
-  --content: #eceef3;
-  --muted: #a0a4b1;
-  --line: #30323c;
+  --canvas: oklch(0.17 0.006 265);
+  --content: oklch(0.94 0.005 265);
+  --muted: oklch(0.75 0.01 265);
+  --line: oklch(0.31 0.01 265);
   --accent: oklch(0.82 0.1 var(--hue, 265));
 }
 
@@ -76,6 +76,24 @@
 .panel-ink {
   --hue: 265;
   --canvas: oklch(0.24 0.025 265);
+}
+
+/* Dark mode mirrors light mode: a light ink panel beside a dark page */
+.dark .panel {
+  --canvas: oklch(0.36 0.095 var(--hue));
+}
+
+.dark .panel-ink {
+  --canvas: oklch(0.93 0.006 265);
+  --content: oklch(0.2 0.02 265);
+  --muted: oklch(0.42 0.02 265);
+  --line: oklch(0.72 0.02 265);
+  --accent: oklch(0.45 0.1 265);
+}
+
+/* Screenshots are mostly white: take the glare off */
+.dark article img {
+  filter: brightness(0.9);
 }
 
 /* Scale the whole design with the screen: 16px on phones, about 20px at 1920px wide */

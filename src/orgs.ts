@@ -4,7 +4,7 @@ export const ORG_HUES = {
   IRCC: 155,
   McGill: 25,
   'McGill × CAE': 25,
-  uOttawa: 75,
+  uOttawa: 205,
   'Ottawa Hospital Research Institute': 315,
 } as const;
 
