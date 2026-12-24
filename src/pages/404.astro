@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Page not found · Konstantin Volodin" description="Page not found.">
+  <h1 class="text-3xl font-semibold tracking-tight">Page not found</h1>
+  <p class="mt-5"><a href="/" class="link">← All projects</a></p>
+</Page>
+
+<script is:inline>
+  // GitHub Pages is case-sensitive, so send /CV.pdf to /cv.pdf. /resume.pdf is an old alias.
+  (function () {
+    var path = location.pathname.toLowerCase();
+    if (path === '/resume.pdf') path = '/cv.pdf';
+    if (path !== location.pathname) location.replace(path);
+  })();
+</script>

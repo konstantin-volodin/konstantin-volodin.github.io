@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-content: var(--content);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #fdfdfc;
+  --content: #1c1917;
+  --muted: #6b645e;
+  --line: #e7e5e4;
+  --accent: #b45309;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #141211;
+  --content: #ece9e6;
+  --muted: #a39c96;
+  --line: #2c2826;
+  --accent: #fbbf24;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .link,
+  .prose a {
+    @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  /* Rendered Markdown */
+  .prose {
+    @apply leading-relaxed;
+    > * + * { @apply mt-5; }
+    h2 { @apply mt-10 text-xl font-semibold tracking-tight; }
+    ul { @apply list-disc pl-5; }
+    ol { @apply list-decimal pl-5; }
+    code { @apply rounded bg-line px-1 py-0.5 text-[0.9em]; }
+    pre { @apply overflow-x-auto rounded-lg p-4 text-sm; }
+    pre code { @apply bg-transparent p-0; }
+  }
+}

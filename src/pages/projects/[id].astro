@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+
+export async function getStaticPaths() {
+  const written = await getCollection('projects', ({ body }) => Boolean(body));
+  return written.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { data } = Astro.props.project;
+const { Content } = await render(Astro.props.project);
+---
+
+<Page title={`${data.title} · Konstantin Volodin`} description={data.summary}>
+  <article>
+    <p class="text-sm font-medium text-accent">{data.org ?? data.group}</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{data.title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{data.summary}</p>
+    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <span class="text-muted">{data.tools.join(' · ')}</span>
+      {data.site && <a href={data.site} class="link">Visit site</a>}
+      {data.repo && <a href={data.repo} class="link">View code</a>}
+    </p>
+    {data.image && (
+      <Image src={data.image} alt={data.imageAlt ?? ''} width={1344} class="mt-10 rounded-lg border border-line" />
+    )}
+    <div class="prose mt-10"><Content /></div>
+  </article>
+  <p class="mt-16"><a href="/" class="link">← All projects</a></p>
+</Page>

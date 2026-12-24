@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import Head from '../components/Head.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head {...Astro.props} />
+    <script is:inline>
+      // Apply the saved or system color mode before paint to avoid a flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('kv.colorMode'); } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-canvas px-6 text-content antialiased">
+    <header class="flex items-center justify-between py-8">
+      <a href="/" class="font-semibold tracking-tight transition-colors hover:text-accent">Konstantin Volodin</a>
+      <ThemeToggle />
+    </header>
+    <main class="pb-24 pt-10">
+      <slot />
+    </main>
+  </body>
+</html>

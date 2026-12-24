@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import { GROUPS } from '../content.config';
+import Page from '../layouts/Page.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const LINKS = [
+  { label: 'CV', href: '/cv.pdf' },
+  { label: 'GitHub', href: 'https://github.com/konstantin-volodin' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/konstantin-volodin/' },
+];
+---
+
+<Page title="Konstantin Volodin" description="Data scientist in Montreal. Projects in machine learning, optimization and data engineering.">
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Hi, I'm Konstantin.</h1>
+  <p class="mt-5 text-lg leading-relaxed text-muted">
+    I'm a data scientist in Montreal. I work on machine learning, optimization and the data pipelines
+    behind them. Outside work, I run a homelab and build side projects.
+  </p>
+  <ul class="mt-6 flex gap-6">
+    {LINKS.map(({ label, href }) => <li><a href={href} class="link">{label}</a></li>)}
+  </ul>
+
+  {GROUPS.map((group) => (
+    <section class="mt-16">
+      <h2 class="text-sm font-medium text-accent">{group}</h2>
+      <ul class="mt-2 divide-y divide-line">
+        {projects.filter(({ data }) => data.group === group).map(({ id, body, data }) => {
+          // No write-up yet: link straight to the project, if it is public.
+          const href = body ? `/projects/${id}` : data.site ?? data.repo;
+          return (
+            <li>
+              <a href={href} class="group block py-4">
+                <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span class:list={['font-medium transition-colors', href && 'group-hover:text-accent']}>
+                    {data.title}{!body && href && <span aria-hidden="true"> &#8599;&#xFE0E;</span>}
+                  </span>
+                  <span class="text-sm text-muted">{data.org}</span>
+                </span>
+                <span class="mt-1 block text-pretty text-muted">{data.summary}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Page>
