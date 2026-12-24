@@ -6,4 +6,4 @@ cd "$(dirname "$0")"
 docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/cv" --workdir /cv \
   texlive/texlive latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build cv.tex
 
-cp build/cv.pdf ../../../public/cv.pdf
+cp build/cv.pdf ../public/cv.pdf

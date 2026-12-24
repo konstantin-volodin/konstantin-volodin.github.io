@@ -29,12 +29,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - One Markdown file per project in `src/content/projects/`; the filename is the URL. The frontmatter schema is in `src/content.config.ts`.
 - Every project gets a page at `/projects/<filename>`; the home page lists them beside the intro, latest first by `updated` month (set it when a project gets a new write-up), or else `started`.
-- Images go in `src/assets/images/`; Astro resizes and compresses them.
+- Images sit next to their project, with the same name; Astro resizes and compresses them.
 - IRCC projects: only use details that are already public, and no screenshots.
 
 ## Architecture
 
-- `src/pages/` - routes; `src/layouts/Page.astro` - shell (coloured side panel + content) for every page except `/valentine`, which has its own styles (`src/styles/valentine.css`)
+- `src/pages/` - routes; `src/components/Page.astro` - shell (coloured side panel + content) for every page except `/valentine`, which has its own styles (`src/styles/valentine.css`)
 - **Colors**: use the tokens in `src/styles/global.css` (`bg-canvas`, `text-content`, `text-muted`, `border-line`, `text-accent`). `.band` and `.panel` override them with the colour of the project's organization (`src/orgs.ts`). They flip in dark mode, so `dark:` is rarely needed.
 - **Dark mode**: `dark` class on `<html>`, set before paint by an inline script in `Page.astro`. Follows the system until toggled; saved in `localStorage` (`kv.colorMode`).
 - **Keyboard**: `src/keyboard.ts`. Up/down (`k`/`j`) and Enter on the home page; left/right (`h`/`l`) and Escape on project pages.
@@ -42,5 +42,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Resume / CV (LaTeX)
 
-- Source in `src/static/resume/`: `cv.tex` inputs `sections/*.tex`, styled by `TLCresume.sty`.
+- Source in `cv/`: `cv.tex` inputs `sections/*.tex`, styled by `TLCresume.sty`.
 - `npm run cv` builds it with Docker and writes the served PDF, `public/cv.pdf`. Commit both.
