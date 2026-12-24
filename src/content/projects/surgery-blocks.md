@@ -4,7 +4,7 @@ summary: "An optimization model to help clear the backlog of elective surgeries 
 started: "2020-06"
 org: "Ottawa Hospital Research Institute"
 tools: ["Python", "React"]
-image: "../../assets/images/block-scheduling.jpg"
+image: "./surgery-blocks.jpg"
 imageAlt: "The scheduling interface beside the model's constraints"
 ---
 

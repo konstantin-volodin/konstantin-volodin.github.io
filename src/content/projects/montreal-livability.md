@@ -5,7 +5,7 @@ org: "Personal"
 started: "2026-05"
 tools: ["Dagster", "H3", "S3", "Folium"]
 site: "https://montreal-livability.s3.ca-central-1.amazonaws.com/gold/livability_map.html"
-image: "../../assets/images/montreal-livability.jpg"
+image: "./montreal-livability.jpg"
 imageAlt: "The livability report: 512,288 addresses scored across 34 municipalities"
 repo: "https://github.com/konstantin-volodin/montreal-livability"
 ---

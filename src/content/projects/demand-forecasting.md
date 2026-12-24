@@ -4,7 +4,7 @@ summary: "Demand forecasts and an inventory policy for thousands of parts."
 started: "2022-10"
 org: "McGill × CAE"
 tools: ["Python", "StatsForecast", "Power BI"]
-image: "../../assets/images/mcgill-capstone.png"
+image: "./demand-forecasting.png"
 imageAlt: "Dashboards showing safety stock and a demand forecast"
 ---
 
