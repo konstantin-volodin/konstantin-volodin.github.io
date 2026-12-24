@@ -24,6 +24,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Simpler is correct. A smaller diff is usually a better diff.
 - Before adding a function, check if the file's primary purpose is still singular. If not, make a new module.
 
+## Commits and PRs
+
+- Commit messages and PR titles: `<one-word-type>: <message>`, all lowercase, e.g. `fix: correct cv typos`. PRs are squash merged, so the PR title becomes the commit on `master`.
+
 ## Layout
 
 - `src/sections/{projects,skills,valentine}/` - each section co-locates component + data + tests
