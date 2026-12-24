@@ -27,7 +27,7 @@ const LINKS = [
   <ul class="divide-y divide-line">
     {projects.map(({ id, data }) => (
       <li>
-        <a id={id} href={`/projects/${id}`} style={`--hue: ${ORG_HUES[data.org]}`} class="band block px-8 py-10 transition-[background-color] duration-300 lg:px-16 lg:py-9">
+        <a id={id} href={`/projects/${id}`} style={`--hue: ${ORG_HUES[data.org]}`} class="band block px-8 py-10 transition-[background-color] duration-150 lg:px-16 lg:py-9">
           <Meta org={data.org} started={data.started} />
           <h3 class="mt-2 text-3xl font-semibold lg:text-4xl">{data.title}</h3>
           <p class="mt-3 text-lg lg:text-base leading-relaxed text-pretty text-muted">{data.summary}</p>
@@ -36,3 +36,7 @@ const LINKS = [
     ))}
   </ul>
 </Page>
+
+<script>
+  import '../hover';
+</script>

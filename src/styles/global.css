@@ -59,7 +59,7 @@
   --accent: oklch(0.82 0.1 var(--hue));
 }
 
-.band:is(:hover, :focus-visible) {
+.band:is(.lit, :focus-visible) {
   background-color: var(--tint);
 }
 
