@@ -1,9 +1,8 @@
 ---
 title: "Permanent residence wait times"
 summary: "What drives the wait for temporary and permanent residence."
-group: "Work"
-order: 70
 org: "IRCC"
+hue: 85
 tools: ["R", "R Markdown"]
 ---
 

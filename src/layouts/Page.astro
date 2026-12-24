@@ -6,13 +6,15 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 interface Props {
   title: string;
   description: string;
+  hue?: number;
 }
+const { title, description, hue } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Head {...Astro.props} />
+    <Head {title} {description} />
     <script is:inline>
       // Apply the saved or system color mode before paint to avoid a flash.
       (function () {
@@ -23,12 +25,15 @@ interface Props {
       })();
     </script>
   </head>
-  <body class="mx-auto max-w-2xl bg-canvas px-6 text-content antialiased">
-    <header class="flex items-center justify-between py-8">
-      <a href="/" class="font-semibold tracking-tight transition-colors hover:text-accent">Konstantin Volodin</a>
-      <ThemeToggle />
+  <body class="bg-canvas text-content antialiased md:grid md:grid-cols-3">
+    <header style={hue !== undefined && `--hue: ${hue}`} class:list={[hue === undefined && 'panel-ink', "panel flex flex-col gap-16 bg-canvas p-8 text-content md:sticky md:top-0 md:h-dvh md:overflow-y-auto lg:p-12"]}>
+      <div class="flex items-center justify-between">
+        <a href="/" class="font-medium transition-colors hover:text-accent">Konstantin Volodin</a>
+        <ThemeToggle />
+      </div>
+      <div><slot name="side" /></div>
     </header>
-    <main class="pb-24 pt-10">
+    <main class="md:col-span-2">
       <slot />
     </main>
   </body>

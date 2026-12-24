@@ -1,9 +1,9 @@
 ---
 title: "Surgery block scheduling"
 summary: "An optimization model to help clear the backlog of elective surgeries after Covid-19."
-group: "University & research"
-order: 110
+started: "2020-06"
 org: "Ottawa Hospital Research Institute"
+hue: 35
 tools: ["Python", "React"]
 image: "../../assets/images/block-scheduling.jpg"
 imageAlt: "The scheduling interface beside the model's constraints"

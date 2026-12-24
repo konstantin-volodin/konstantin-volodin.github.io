@@ -9,6 +9,13 @@ test('public URLs are built', () => {
   for (const path of ['/index', '/404', '/valentine', '/cv.pdf']) assert.ok(exists(path), path);
 });
 
+test('pages have content', () => {
+  // /valentine is rendered in the browser
+  for (const page of pages.filter((path) => path !== 'build/valentine.html')) {
+    assert.match(readFileSync(page, 'utf8'), /<h1/, page);
+  }
+});
+
 test('internal links and assets resolve', () => {
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');

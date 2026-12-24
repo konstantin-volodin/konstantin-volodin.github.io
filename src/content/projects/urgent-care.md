@@ -1,9 +1,8 @@
 ---
 title: "Urgent care simulation"
 summary: "Finding the bottlenecks in an urgent care facility."
-group: "University & research"
-order: 120
 org: "Ottawa Hospital Research Institute"
+hue: 5
 tools: ["Python"]
 image: "../../assets/images/urgent-care.jpg"
 imageAlt: "Process map of the urgent care facility"

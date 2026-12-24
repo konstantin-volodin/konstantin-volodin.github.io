@@ -1,9 +1,8 @@
 ---
 title: "Recruitment targets model"
 summary: "How many people to hire to reach baseline representation."
-group: "Work"
-order: 60
 org: "IRCC"
+hue: 250
 tools: ["Python", "Excel"]
 ---
 

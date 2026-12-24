@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -8,24 +10,64 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --font-sans: "Instrument Sans Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --canvas: #fdfdfc;
-  --content: #1c1917;
-  --muted: #6b645e;
-  --line: #e7e5e4;
-  --accent: #b45309;
+  --canvas: #ffffff;
+  --content: #1b1d24;
+  --muted: #5a5e6b;
+  --line: #dcdee5;
+  --accent: oklch(0.5 0.13 var(--hue, 265));
 }
 
 .dark {
   color-scheme: dark;
-  --canvas: #141211;
-  --content: #ece9e6;
-  --muted: #a39c96;
-  --line: #2c2826;
-  --accent: #fbbf24;
+  --canvas: #101116;
+  --content: #eceef3;
+  --muted: #a0a4b1;
+  --line: #30323c;
+  --accent: oklch(0.82 0.1 var(--hue, 265));
+}
+
+/* Project rows and the side panel take their colour from an inline --hue */
+.band {
+  --tint: oklch(0.95 0.035 var(--hue));
+  --accent: oklch(0.5 0.13 var(--hue));
+}
+
+.dark .band {
+  --tint: oklch(0.26 0.045 var(--hue));
+  --accent: oklch(0.82 0.1 var(--hue));
+}
+
+.band:is(:hover, :focus-visible) {
+  background-color: var(--tint);
+}
+
+.panel {
+  --canvas: oklch(0.33 0.075 var(--hue));
+  --content: #ffffff;
+  --muted: oklch(0.87 0.03 var(--hue));
+  --line: oklch(0.55 0.07 var(--hue));
+  --accent: oklch(0.87 0.09 var(--hue));
+}
+
+/* No project colour on this page: neutral ink */
+.panel-ink {
+  --hue: 265;
+  --canvas: oklch(0.24 0.025 265);
+}
+
+/* Scale the whole design with the screen: 16px on phones, about 20px at 1920px wide */
+html {
+  font-size: clamp(100%, 62.5% + 0.55vw, 175%);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
 }
 
 :focus-visible {

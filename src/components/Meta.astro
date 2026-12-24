@@ -1,0 +1,13 @@
+---
+interface Props {
+  org: string;
+  started?: string;
+}
+const { org, started } = Astro.props;
+const month =
+  started && new Date(started).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<p class="text-sm text-muted">
+  <span class="text-accent">{org}</span>{month && <> · <time datetime={started}>{month}</time></>}
+</p>

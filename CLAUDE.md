@@ -27,15 +27,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projects
 
-- One Markdown file per project in `src/content/projects/`; the filename is the URL. The frontmatter schema and group names are in `src/content.config.ts`.
-- With a body, a project gets its own page at `/projects/<filename>`. Without one, the home page links to its `site` or `repo`, or shows plain text if it has neither.
+- One Markdown file per project in `src/content/projects/`; the filename is the URL. The frontmatter schema is in `src/content.config.ts`.
+- Every project gets a page at `/projects/<filename>`; the home page lists them beside the intro, newest `started` month first.
 - Images go in `src/assets/images/`; Astro resizes and compresses them.
 - IRCC projects: only use details that are already public, and no screenshots.
 
 ## Architecture
 
-- `src/pages/` - routes; `src/layouts/Page.astro` - shell for every page except `/valentine`, which has its own styles (`src/styles/valentine.css`)
-- **Colors**: use the tokens in `src/styles/global.css` (`bg-canvas`, `text-content`, `text-muted`, `border-line`, `text-accent`). They flip in dark mode, so `dark:` is rarely needed.
+- `src/pages/` - routes; `src/layouts/Page.astro` - shell (coloured side panel + content) for every page except `/valentine`, which has its own styles (`src/styles/valentine.css`)
+- **Colors**: use the tokens in `src/styles/global.css` (`bg-canvas`, `text-content`, `text-muted`, `border-line`, `text-accent`). `.band` and `.panel` override them with colours built from a project's `hue` (frontmatter). They flip in dark mode, so `dark:` is rarely needed.
 - **Dark mode**: `dark` class on `<html>`, set before paint by an inline script in `Page.astro`. Follows the system until toggled; saved in `localStorage` (`kv.colorMode`).
 - **URLs**: `build.format: 'file'` keeps `/valentine` free of a trailing slash. `404.astro` redirects wrong-case URLs and `/resume.pdf`.
 
