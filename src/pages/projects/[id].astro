@@ -36,7 +36,7 @@ const { Content } = await render(project);
   </Fragment>
 
   <article class="max-w-3xl px-8 py-14 lg:px-16 lg:py-12">
-    <div class="prose text-lg"><Content /></div>
+    <div class="prose"><Content /></div>
     {data.image && (
       <Image src={data.image} alt={data.imageAlt ?? ''} width={1536} class="mt-14 rounded-lg border border-line" />
     )}
