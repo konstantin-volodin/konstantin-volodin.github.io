@@ -9,7 +9,6 @@ interface Props {
   title: string;
   description: string;
   hue?: number;
-  /** The home page has the name as its heading, so the small one is left out. */
   home?: boolean;
 }
 const { title, description, hue, home } = Astro.props;
@@ -34,7 +33,7 @@ const { title, description, hue, home } = Astro.props;
   <body class="bg-canvas text-content antialiased md:grid md:grid-cols-3">
     <header style={hue !== undefined && `--hue: ${hue}`} class:list={[hue === undefined && 'panel-ink', "panel flex flex-col gap-16 bg-canvas p-8 text-content md:sticky md:top-0 md:h-dvh md:overflow-y-auto lg:p-12"]}>
       <div class="flex items-center justify-between">
-        {!home && <a href="/" class="font-medium transition-colors hover:text-accent">Konstantin Volodin</a>}
+        {!home && <a href="/" class="link">← All projects</a>}
         <div class="ml-auto"><ThemeToggle /></div>
       </div>
       <div><slot name="side" /></div>

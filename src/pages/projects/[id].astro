@@ -30,7 +30,6 @@ const { Content } = await render(project);
     <p class="mt-6 max-w-prose text-lg leading-relaxed text-muted">{data.summary}</p>
     <p class="mt-6 text-sm text-muted">{data.tools.join(' · ')}</p>
     <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-      <a href="/" class="link">← All projects</a>
       {data.site && <a href={data.site} class="link">Visit site</a>}
       {data.repo && <a href={data.repo} class="link">View code</a>}
     </p>
