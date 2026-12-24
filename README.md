@@ -1,14 +1,7 @@
 # konstantin-volodin.github.io
 
-Source for https://konstantin-volodin.github.io/ (Astro, Tailwind CSS).
+My personal site: who I am and what I've built.
 
-```bash
-npm install
-npm run dev        # dev server
-npm test           # build and check links
-npm run typecheck  # types
-```
+**https://konstantin-volodin.github.io/**
 
-To add a project, add a Markdown file to `src/content/projects/`.
-
-Pushes to `master` are tested, built and deployed to GitHub Pages automatically.
+To run it locally: `npm install`, then `npm run dev`.
