@@ -3,7 +3,6 @@ title: "Monkey Bridges"
 summary: "A reporting site and optimization model to protect monkeys in Costa Rica."
 started: "2022-09"
 org: "McGill"
-hue: 70
 tools: ["React", "Python", "Google Cloud"]
 site: "https://www.mono-sos.com/"
 image: "../../assets/images/mcgill-monkey.jpg"

@@ -3,7 +3,6 @@ title: "Anti-racism survey"
 summary: "Analysis and dashboard for a survey of more than 9,000 employees."
 started: "2020-12"
 org: "IRCC"
-hue: 190
 tools: ["R", "Shiny"]
 ---
 

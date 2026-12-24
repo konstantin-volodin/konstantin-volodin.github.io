@@ -1,18 +1,29 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Meta from '../../components/Meta.astro';
 import Page from '../../layouts/Page.astro';
+import { ORG_HUES } from '../../orgs';
+import { projects } from '../../projects';
 
-export async function getStaticPaths() {
-  return (await getCollection('projects')).map((project) => ({ params: { id: project.id }, props: { project } }));
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, prev: projects[i - 1]?.id, next: projects[i + 1]?.id },
+  }));
 }
 
-const { data } = Astro.props.project;
-const { Content } = await render(Astro.props.project);
+const { project, prev, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
 ---
 
-<Page title={`${data.title} · Konstantin Volodin`} description={data.summary} hue={data.hue}>
+<Page title={`${data.title} · Konstantin Volodin`} description={data.summary} hue={ORG_HUES[data.org]}>
+  <Fragment slot="head">
+    <link rel="up" href={`/#${project.id}`} />
+    {prev && <link rel="prev" href={`/projects/${prev}`} />}
+    {next && <link rel="next" href={`/projects/${next}`} />}
+  </Fragment>
   <Fragment slot="side">
     <Meta org={data.org} started={data.started} />
     <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance xl:text-5xl">{data.title}</h1>

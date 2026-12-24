@@ -3,7 +3,6 @@ title: "The science of glyphosate"
 summary: "A reference site that makes glyphosate research easier to explore."
 started: "2023-01"
 org: "McGill"
-hue: 110
 tools: ["React", "AWS"]
 image: "../../assets/images/mcgill-glyphosates.jpg"
 imageAlt: "The site's home page, with studies grouped by topic"

@@ -1,6 +1,19 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource-variable/instrument-sans";
+
+/* Preloaded in Page.astro. `optional` never swaps fonts after the first paint, so text does not flicker. */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Instrument Sans Variable";
+  src: url("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: optional;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -47,6 +60,10 @@
   background-color: var(--tint);
 }
 
+.band:focus-visible {
+  outline-offset: -2px;
+}
+
 .panel {
   --canvas: oklch(0.33 0.075 var(--hue));
   --content: #ffffff;
@@ -64,6 +81,8 @@
 /* Scale the whole design with the screen: 16px on phones, about 20px at 1920px wide */
 html {
   font-size: clamp(100%, 62.5% + 0.55vw, 175%);
+  /* Pages with and without a scrollbar get the same layout width */
+  scrollbar-gutter: stable;
 }
 
 h1, h2, h3 {

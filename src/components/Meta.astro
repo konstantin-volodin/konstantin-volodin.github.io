@@ -1,6 +1,8 @@
 ---
+import type { Org } from '../orgs';
+
 interface Props {
-  org: string;
+  org: Org;
   started?: string;
 }
 const { org, started } = Astro.props;

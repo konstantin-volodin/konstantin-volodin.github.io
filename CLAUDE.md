@@ -35,8 +35,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Architecture
 
 - `src/pages/` - routes; `src/layouts/Page.astro` - shell (coloured side panel + content) for every page except `/valentine`, which has its own styles (`src/styles/valentine.css`)
-- **Colors**: use the tokens in `src/styles/global.css` (`bg-canvas`, `text-content`, `text-muted`, `border-line`, `text-accent`). `.band` and `.panel` override them with colours built from a project's `hue` (frontmatter). They flip in dark mode, so `dark:` is rarely needed.
+- **Colors**: use the tokens in `src/styles/global.css` (`bg-canvas`, `text-content`, `text-muted`, `border-line`, `text-accent`). `.band` and `.panel` override them with the colour of the project's organization (`src/orgs.ts`). They flip in dark mode, so `dark:` is rarely needed.
 - **Dark mode**: `dark` class on `<html>`, set before paint by an inline script in `Page.astro`. Follows the system until toggled; saved in `localStorage` (`kv.colorMode`).
+- **Keyboard**: `src/keyboard.ts`. Up/down (`k`/`j`) and Enter on the home page; left/right (`h`/`l`) and Escape on project pages.
 - **URLs**: `build.format: 'file'` keeps `/valentine` free of a trailing slash. `404.astro` redirects wrong-case URLs and `/resume.pdf`.
 
 ## Resume / CV (LaTeX)

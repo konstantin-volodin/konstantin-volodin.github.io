@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { ORG_HUES, type Org } from './orgs';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
@@ -9,9 +10,7 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       started: z.string().regex(/^\d{4}-\d{2}$/).optional(),
-      org: z.string(),
-      // OKLCH hue (0-360) for the project's card and page
-      hue: z.number(),
+      org: z.enum(Object.keys(ORG_HUES) as [Org, ...Org[]]),
       tools: z.array(z.string()),
       repo: z.url().optional(),
       site: z.url().optional(),

@@ -3,7 +3,6 @@ title: "Infinite DnD"
 summary: "An autonomous D&D game engine where AI agents run the session: world-building, dialogue and encounters."
 org: "Personal"
 started: "2025-11"
-hue: 25
 tools: ["Python", "PydanticAI", "llama.cpp"]
 ---
 

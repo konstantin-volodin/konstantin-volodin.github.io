@@ -3,7 +3,6 @@ title: "Homelab"
 summary: "Self-hosted services on Docker Compose, managed as code."
 org: "Personal"
 started: "2026-03"
-hue: 265
 tools: ["Docker Compose", "Caddy", "Authelia", "Tailscale"]
 repo: "https://github.com/konstantin-volodin/infrastructure"
 ---

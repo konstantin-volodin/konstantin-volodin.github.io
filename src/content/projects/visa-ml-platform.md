@@ -3,7 +3,6 @@ title: "Temporary resident visa platform"
 summary: "Machine learning models and data pipelines that support visa processing."
 started: "2022-10"
 org: "IRCC"
-hue: 345
 tools: ["PySpark", "Python", "AWS"]
 ---
 

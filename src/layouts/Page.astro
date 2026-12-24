@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import Head from '../components/Head.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 
@@ -17,6 +19,8 @@ const { title, description, hue, home } = Astro.props;
 <html lang="en">
   <head>
     <Head {title} {description} />
+    {[displayFont, sansFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
     <script is:inline>
       // Apply the saved or system color mode before paint to avoid a flash.
       (function () {
@@ -38,5 +42,8 @@ const { title, description, hue, home } = Astro.props;
     <main class="md:col-span-2">
       <slot />
     </main>
+    <script>
+      import '../keyboard';
+    </script>
   </body>
 </html>

@@ -3,7 +3,6 @@ title: "University course scheduling"
 summary: "An optimization model that builds a full timetable for the Telfer School of Management."
 started: "2019-05"
 org: "uOttawa"
-hue: 130
 tools: ["Python", "Gurobi", "Django", "React"]
 repo: "https://github.com/konstantin-volodin/university-course-scheduling"
 image: "../../assets/images/workload-allocation.png"
