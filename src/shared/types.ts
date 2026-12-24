@@ -1,4 +1,3 @@
-// Project data types
 export interface Project {
   company: string;
   name: string;
@@ -15,34 +14,15 @@ export interface Project {
   featured?: boolean;
 }
 
-// Skills data types  
 export interface Skill {
   name: string;
-  image?: string;
+  image: string;
   proficiency?: number; // 1-5 scale
   yearsExperience?: number;
   description?: string;
-  certifications?: string[];
 }
 
 export interface SkillSection {
   section: string;
   skills: Skill[];
-  icon?: string;
-}
-
-// Theme types
-export type ColorMode = 'light' | 'dark';
-
-// Component prop types
-export interface ProjectCardProps {
-  project: Project;
-  isOpen?: boolean;
-  onOpen?: () => void;
-  onClose?: () => void;
-}
-
-export interface SkillCardProps {
-  skill: Skill;
-  variant?: 'default' | 'compact';
 }

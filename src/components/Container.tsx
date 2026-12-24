@@ -1,4 +1,4 @@
-/** Centered content column — matches the old Chakra `container.lg` width. */
+/** Centered content column. */
 export default function Container({
   className = '',
   children,

@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `npm run dev` - dev server
 - `npm test` - run tests (Vitest)
+- `npm run typecheck` - TypeScript check (the build does not type-check)
 - `npm run build` - production build to `build/`
 - `npm run deploy` - publish `build/` to `gh-pages` branch
 
@@ -25,23 +26,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Layout
 
 - `src/sections/{projects,skills,valentine}/` - each section co-locates component + data + tests
-- `src/components/` - shared presentational components: `Container`, `Reveal`, `Header`, `Intro` (+ `skeletons/`)
-- `src/shared/` - `hooks/`, `types/`, `test/`, `reportWebVitals.ts`
+- `src/components/` - shared presentational components: `Container`, `Reveal`, `Header`, `Intro`
+- `src/shared/` - `hooks/`, `types.ts`, `test/`
 - `src/assets/` - bundled `images/`, `logos/`
-- `src/static/` - passthrough only (`.docx`, `resume/`)
-- `App.tsx` / `index.tsx` / `index.css` / `global.d.ts` - at `src/` root
+- `src/static/` - LaTeX `resume/` source, not bundled
+- `App.tsx` / `index.tsx` / `index.css` - at `src/` root
 
 ## Architecture
 
 - **Entry/routing**: `index.tsx` mounts `App`. `App.tsx` switches on `window.location.pathname`: `/cv.pdf` & `/resume.pdf` → static `/cv.pdf`; `/valentine` → `Valentine`; else `Portfolio` (Header → Intro → Projects → Skills).
-- **Lazy loading**: `Projects`, `Skills`, `Valentine` are `React.lazy` + `Suspense` (skeleton fallbacks).
-- **Data-driven content**: edit `src/sections/projects/projectsData.tsx` and `src/sections/skills/skillsData.tsx` (typed from `src/shared/types/index.ts`), not the rendering components.
-- **Styling**: Tailwind v4, configured in CSS (`src/index.css` via `@import "tailwindcss"` + `@theme`). Palette `brand-*` (Amber) / `slate-*`; Space Grotesk headings via `font-heading`. Prefer **semantic tokens** that auto-flip in dark mode (`bg-canvas`, `bg-surface`, `bg-surface-alt`, `text-content`, `text-muted`, `border-line`, `border-line-subtle`, `accent`) over hardcoded colors; use `dark:` only for one-off overrides. Semantic tokens are CSS vars redefined under `.dark` (`@theme inline`).
+- **Lazy loading**: only `Valentine` is `React.lazy`; the portfolio ships as one bundle.
+- **Data-driven content**: edit `src/sections/projects/projectsData.ts` and `src/sections/skills/skillsData.ts` (typed from `src/shared/types.ts`), not the rendering components.
+- **Styling**: Tailwind v4, configured in CSS (`src/index.css` via `@import "tailwindcss"` + `@theme`). Palette `brand-*` (Amber) / `slate-*`; system font stack. Prefer **semantic tokens** that auto-flip in dark mode (`bg-canvas`, `bg-surface`, `text-content`, `border-line`, `border-line-subtle`) over hardcoded colors; use `dark:` only for one-off overrides. Semantic tokens are CSS vars redefined under `.dark` (`@theme inline`).
 - **Dark mode**: class-based (`dark` on `<html>`). `useColorMode` (`src/shared/hooks/`) toggles + persists to `localStorage` (`kv.colorMode`), defaulting to system. An inline script in `index.html` applies the class before paint to avoid flash. `dark` variant wired via `@custom-variant` in `index.css`.
-- **Animations**: no animation library. CSS keyframes in `index.css` (`@theme --animate-*`); scroll-reveal via `Reveal` component (`react-visibility-sensor` toggles a `.reveal`/`.is-visible` class); `usePrefersReducedMotion` hook + Tailwind `motion-safe:` gate motion.
+- **Animations**: no animation library. CSS keyframes in `index.css` (`@theme --animate-*`); scroll-reveal via `Reveal` component (`IntersectionObserver` toggles a `.reveal`/`.is-visible` class); a `prefers-reduced-motion` rule + Tailwind `motion-safe:` gate motion.
 - **Naming**: component files are PascalCase; imports must match filenames exactly (`forceConsistentCasingInFileNames` is on - case-only mismatches break case-sensitive CI builds).
 
-## Projects filtering (`src/sections/projects/Projects.tsx`)
+## Projects (`src/sections/projects/`)
+
+- `Projects.tsx` owns filter + open-modal state; `ProjectCard.tsx` and `ProjectModal.tsx` (native `<dialog>`) only render.
 
 - Two filter dimensions: category `GROUPS` (All/Web/ML/Optimization/Analytics/Cloud) + featured `technologies` list.
 - Filter state mirrored to URL params (`?cat=`, `?tech=`, `?project=`) **and** `localStorage` (`kv.projects.*`); synced with back/forward via `popstate`.
@@ -50,6 +53,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Resume / CV (LaTeX)
 
-- Source under `src/static/resume/`: `cv.tex` (1-page, primary) and `cv-two-page.tex`, `\input`-ing `variants/{1-page,2-page}/`, styled by `TLCresume.sty`. Build with `latexmk`/`pdflatex` (output `src/static/resume/build/`).
+- Source under `src/static/resume/`: `CV.tex` (1-page, primary) and `cv-two-page.tex`, `\input`-ing `variants/{1-page,2-page}/`, styled by `TLCresume.sty`. Build with `latexmk`/`pdflatex` (output `src/static/resume/build/`).
 - Served PDF is `public/cv.pdf` - copy the rebuilt PDF there to ship it.
 - `src/static/resume/variants/prompt_for_new_variants.MD` - spec for MLE/DS/OR variants; read before editing variants.

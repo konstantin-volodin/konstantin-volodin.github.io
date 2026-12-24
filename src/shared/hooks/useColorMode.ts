@@ -15,7 +15,7 @@ function applyMode(mode: ColorMode) {
 }
 
 /**
- * Class-based replacement for Chakra's color mode. Defaults to the system
+ * Class-based color mode. Defaults to the system
  * preference (see the inline script in index.html that avoids a flash on load),
  * and persists explicit user choices to localStorage.
  */

@@ -8,7 +8,7 @@ interface NavItem {
   external?: boolean;
 }
 
-const NAV_ITEMS: Array<NavItem> = [
+const NAV_ITEMS: NavItem[] = [
   { label: 'Projects', href: '#Projects' },
   { label: 'Skills', href: '#Skills' },
   { label: 'GitHub', href: 'https://github.com/Konstantin-Volodin', external: true },
@@ -42,7 +42,7 @@ interface NavLinkProps {
   children: React.ReactNode;
   href: string;
   external?: boolean;
-  onClick?: (e: React.MouseEvent) => void;
+  onClick?: () => void;
   className?: string;
 }
 
@@ -73,11 +73,6 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToHash = (href: string) => {
-    const el = document.getElementById(href.slice(1));
-    el && el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <header
       className={
@@ -91,7 +86,7 @@ export default function Header() {
           {/* Logo / Name */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-heading text-base font-bold tracking-wide text-slate-800 transition-transform hover:scale-105 active:scale-95 md:text-lg dark:text-white"
+            className="text-base font-bold tracking-wide text-slate-800 transition-transform hover:scale-105 active:scale-95 md:text-lg dark:text-white"
           >
             konstantin <span className="text-brand-500">volodin</span>
           </button>
@@ -99,14 +94,7 @@ export default function Header() {
           {/* Desktop nav */}
           <nav className="hidden items-center gap-2 md:flex">
             {NAV_ITEMS.map((navItem) => (
-              <NavLink key={navItem.label} href={navItem.href} external={navItem.external}
-                onClick={(e) => {
-                  if (navItem.href.startsWith('#')) {
-                    e.preventDefault();
-                    scrollToHash(navItem.href);
-                  }
-                }}
-              >
+              <NavLink key={navItem.label} href={navItem.href} external={navItem.external}>
                 {navItem.label}
               </NavLink>
             ))}
@@ -138,10 +126,7 @@ export default function Header() {
             {NAV_ITEMS.map((navItem) => (
               <NavLink key={navItem.label} href={navItem.href} external={navItem.external}
                 className="block w-full py-3 text-lg font-semibold"
-                onClick={() => {
-                  setIsOpen(false);
-                  if (navItem.href.startsWith('#')) scrollToHash(navItem.href);
-                }}
+                onClick={() => setIsOpen(false)}
               >
                 {navItem.label}
               </NavLink>

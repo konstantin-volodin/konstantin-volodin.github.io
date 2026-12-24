@@ -24,7 +24,7 @@ const ACCEPTED_TITLE = 'Official update: you + me = very cute 💞';
 const ACCEPTED_BG = 'linear-gradient(160deg, #fff6fa 0%, #fff5f5 45%, #fdf3ff 100%)';
 const PROPOSAL_BG = 'linear-gradient(160deg, #fff9fb 0%, #fff7f7 45%, #f7f4ff 100%)';
 
-function Valentine() {
+export default function Valentine() {
   const [accepted, setAccepted] = useState(false);
   const [noCount, setNoCount] = useState(0);
   const [noPos, setNoPos] = useState<{ x: number; y: number } | null>(null);
@@ -229,7 +229,7 @@ function Valentine() {
           style={{ boxShadow: '0 20px 60px rgba(214, 67, 120, 0.2)' }}
         >
           <span className="animate-pulse-heart text-[4rem]">❤️</span>
-          <h1 className="font-heading text-xl font-medium text-gray-700 md:text-2xl">
+          <h1 className="text-xl font-medium text-gray-700 md:text-2xl">
             {displayedAcceptedTitle || ' '}
           </h1>
         </div>
@@ -252,7 +252,7 @@ function Valentine() {
         >
           <span className="text-[3rem]">❤️</span>
 
-          <h1 className="font-heading text-xl font-medium text-gray-700 md:text-2xl">
+          <h1 className="text-xl font-medium text-gray-700 md:text-2xl">
             Will you be my Valentine?
           </h1>
 
@@ -303,5 +303,3 @@ function Valentine() {
     </div>
   );
 }
-
-export default Valentine;
