@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run typecheck` - TypeScript check (the build does not type-check)
 - `npm run cv` - rebuild the CV PDF (needs Docker)
 - `npm run build` - production build to `build/`
-- Deploys run from `.github/workflows/deploy.yml` on every push to `master`; PRs only run the checks and build
+- CI/CD (`.github/workflows/ci-cd.yml`): `test` and `build` run on every PR and push to `master`; `deploy` publishes to GitHub Pages from `master` only, once both pass
 
 ## Code style
 
@@ -23,6 +23,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Remove dead code, redundant comments, and unused abstractions immediately.
 - Simpler is correct. A smaller diff is usually a better diff.
 - Before adding a function, check if the file's primary purpose is still singular. If not, make a new module.
+- Commit messages and PR titles: `<one-word-type>: <message>`, all lowercase, e.g. `fix: correct cv typos`. PRs are squash merged, so the PR title becomes the commit on `master`.
 
 ## Layout
 
