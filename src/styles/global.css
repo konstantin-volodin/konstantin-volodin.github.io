@@ -2,9 +2,9 @@
 
 /* Preloaded in Page.astro. `optional` never swaps fonts after the first paint, so text does not flicker. */
 @font-face {
-  font-family: "Bricolage Grotesque Variable";
-  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Hanken Grotesk Variable";
+  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: optional;
 }
 
@@ -24,7 +24,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --font-sans: "Source Sans 3 Variable", sans-serif;
-  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-display: "Hanken Grotesk Variable", sans-serif;
 }
 
 :root {
@@ -108,6 +108,7 @@ html {
 
 h1, h2, h3 {
   font-family: var(--font-display);
+  font-variant-ligatures: none; /* keep the dot of an i after an f */
 }
 
 :focus-visible {
@@ -126,7 +127,7 @@ h1, h2, h3 {
   .prose {
     @apply max-w-[54ch] leading-relaxed;
     > * + * { @apply mt-5; }
-    h2 { @apply mt-14 text-3xl font-bold tracking-tight; }
+    h2 { @apply mt-14 text-3xl font-bold; }
     ul { @apply list-disc space-y-3 pl-5 marker:text-accent; }
     ol { @apply list-decimal pl-5; }
     /* One game turn as a timeline: filled dots are AI agents, squares are plain code */
@@ -139,12 +140,12 @@ h1, h2, h3 {
     .turn .code strong { @apply text-content; }
     .turn strong::after { @apply ml-2 font-normal text-muted; content: "AI"; }
     .turn .code strong::after { content: "code"; }
-    .turn p { @apply mt-1 text-xl leading-snug font-semibold; font-family: var(--font-display); }
+    .turn p { @apply mt-1 text-xl leading-snug font-semibold; font-family: var(--font-display); font-variant-ligatures: none; }
     .turn s { @apply text-muted decoration-2; text-decoration-color: oklch(0.6 0.2 25); }
     .die { @apply mr-2 inline-grid size-12 place-items-center bg-content text-canvas; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-    blockquote { @apply text-2xl leading-snug font-semibold tracking-tight; font-family: var(--font-display); }
+    blockquote { @apply text-2xl leading-snug font-semibold; font-family: var(--font-display); font-variant-ligatures: none; }
     blockquote p + p { @apply mt-2; }
-    blockquote p:last-child { @apply mt-3 text-sm font-normal tracking-normal text-muted; font-family: var(--font-sans); }
+    blockquote p:last-child { @apply mt-3 text-sm font-normal text-muted; font-family: var(--font-sans); }
     code { @apply rounded bg-line px-1 py-0.5 text-[0.9em]; }
     pre { @apply overflow-x-auto rounded-lg p-4 text-sm; }
     pre code { @apply bg-transparent p-0; }
