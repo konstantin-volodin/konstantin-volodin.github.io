@@ -49,8 +49,6 @@ Here's a real turn. Brenna has just found a scroll that names a smuggler captain
 - **What got better:** the world isn't hostile anymore.
 - **What went wrong:** now it doesn't evolve.
 
-![The game's dashboard, with the map, the story and the characters](../../assets/images/infinite-dnd.png)
-
 ## Is it fun yet?
 
 Not really. The AI explores forever, or gets stuck in conversations like this one:
@@ -70,5 +68,6 @@ I was so worried about the AI breaking the world that I turned my dungeon master
 - **Rules stop bad ideas. They don't create good ones.** Checking the AI's work made the world stable, but not interesting.
 - **More agents don't make a better story.** I merged three into one and the game still worked. An agent should earn its place by making a decision that matters.
 - **Someone has to run the game.** Left alone, the characters explore and chat forever.
+- **Trim often.** AI projects bloat quickly, and a bloated one hallucinates and gets stuck.
 
 So next, the dungeon master gets its job back: real power to invent, but on a budget.
