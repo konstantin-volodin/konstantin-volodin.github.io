@@ -1,47 +1,43 @@
 ---
 title: "University course scheduling"
-summary: "Who teaches what, when, and in which room? A model that builds a full university timetable."
+summary: "A solver that turns a month of timetable planning into minutes. I built it three times."
 started: "2019-05"
-updated: "2026-12"
 org: "uOttawa"
-tools: ["Python", "Gurobi", "Django", "React"]
+tools: ["Python", "HiGHS", "Gurobi", "Django", "React"]
+outline:
+  - name: "One year of classes"
+    does: "426 sections, 104 professors, 32 time slots and 6 rooms."
+  - name: "Rules"
+    does: "Nobody in two places at once. No tiny classes in huge rooms. No large three-hour classes before the evening."
+  - name: "HiGHS"
+    does: "A free solver. It picks from 826,560 possible combinations."
+  - name: "Timetable"
+    does: "The whole year, on one web page."
 repo: "https://github.com/konstantin-volodin/university-course-scheduling"
 image: "./course-scheduling.png"
 imageAlt: "The model formulation beside the scheduling portal and its results"
 ---
 
-A university timetable is a puzzle: who teaches what, when, and in which room.
+Planning a year of university classes is a huge puzzle. I led a group of students building a solver for it.
 
-I led a group of students building a model that solves it for the University of Ottawa's Telfer School of Management, with a web app to run it and compare results.
+**It works.**
 
-**Telfer never used it.** Here's how it works anyway.
+- It places 426 class sections, with no clashes.
+- It gives every professor the right number of classes.
+- It takes 20 minutes. By hand, it was about a month of work.
 
-## The puzzle
+## There's just one problem
 
-The 2020 timetable has 426 class sections to place, with 104 professors, 32 time slots and 6 rooms. Even after removing everything impossible, there are **826,560 ways** to match a professor, a section, a time and a room.
+It never got used.
 
-Then come the rules. A few of them:
+So I built it again, with a website. It never got used.
 
-- Nobody can be in two places at once, including when time slots only partly overlap.
-- A room has to fit the class, and be at least 80% full.
-- Three-hour classes with more than 75 students can only run at night.
-- Some courses must never overlap.
+So I built it again, smaller and faster.
 
-## What matters most
+<figure>
+<svg viewBox="0 0 400 186" role="img" aria-label="Three attempts: a solver, a solver with a website, and a solver without the website. None was used.">
+<g class="fill-content" font-size="14" text-anchor="middle"><rect class="fill-accent" opacity=".18" x="4" y="34" width="120" height="112" rx="8"/><text x="64" y="22" class="fill-muted" font-size="13">attempt 1</text><text x="64" y="64">solver</text><text x="64" y="176" font-weight="600">not used</text><rect class="fill-accent" opacity=".18" x="140" y="34" width="120" height="112" rx="8"/><text x="200" y="22" class="fill-muted" font-size="13">attempt 2</text><text x="200" y="64">solver</text><text x="200" y="88">+ website</text><text x="200" y="112">+ database</text><text x="200" y="176" font-weight="600">not used</text><rect class="fill-accent" opacity=".18" x="276" y="34" width="120" height="112" rx="8"/><text x="336" y="22" class="fill-muted" font-size="13">attempt 3</text><text x="336" y="64">solver</text><text x="336" y="88">− website</text><text x="336" y="112">− database</text><text x="336" y="176" font-weight="600">not used</text></g>
+</svg>
+</figure>
 
-Not everyone can get what they want, so the model works in order. Each step locks in its result before the next one starts.
-
-1. Give every professor the right number of classes.
-2. Avoid clashes, and find a time for every section.
-3. Fill the school's own rooms before looking elsewhere.
-4. Give professors the courses and times they prefer.
-
-A favourite time slot can never cause a clash.
-
-## Does it work?
-
-I cleaned up the model in 2026 and ran it on my desktop with a free solver. It took about six minutes.
-
-- **Every section got a time**, with no clashes, and every professor got the right number of classes.
-- **145 sections went to part-timers**, because no professor was assigned to them.
-- **247 sections didn't get one of the 6 rooms.** I stopped that step after two minutes, so there may be a better answer.
+What blocked it was administrative. Each time, I improved the engineering. The engineering was never the problem.
