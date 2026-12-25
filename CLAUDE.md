@@ -28,7 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Projects
 
 - One Markdown file per project in `src/content/projects/`; the filename is the URL. The frontmatter schema is in `src/content.config.ts`.
-- Every project gets a page at `/projects/<filename>`; the home page lists them beside the intro, latest first by `started` month.
+- Every project gets a page at `/projects/<filename>`; the home page lists them beside the intro, in the order set in `src/projects.ts`.
 - Images sit next to their project, with the same name; Astro resizes and compresses them.
 - IRCC projects: only use details that are already public, and no screenshots.
 

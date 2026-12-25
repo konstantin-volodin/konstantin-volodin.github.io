@@ -1,6 +1,6 @@
 ---
 title: "Montreal livability"
-summary: "A Dagster pipeline that scored all 512,288 addresses in Montreal."
+summary: "A Dagster pipeline that scored all 512,288 addresses in Montreal. One of them hired me."
 org: "Personal"
 started: "2026-05"
 tools: ["Dagster", "H3", "S3", "Folium"]
