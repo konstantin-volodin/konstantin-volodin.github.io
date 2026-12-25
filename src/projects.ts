@@ -1,6 +1,6 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
-/** Latest first, by `updated` month or else `started`; undated projects go last. */
-const month = ({ data }: { data: { started?: string; updated?: string } }) => data.updated ?? data.started ?? '';
+/** Latest first, by `started` month; undated projects go last. */
+const started = ({ data }: CollectionEntry<'projects'>) => data.started ?? '';
 
-export const projects = (await getCollection('projects')).sort((a, b) => month(b).localeCompare(month(a)));
+export const projects = (await getCollection('projects')).sort((a, b) => started(b).localeCompare(started(a)));

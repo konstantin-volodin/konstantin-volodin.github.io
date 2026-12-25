@@ -127,6 +127,14 @@ h1, h2, h3 {
     @apply underline decoration-line decoration-2 underline-offset-4 hover:text-accent hover:decoration-accent;
   }
 
+  /* How a project is built: a line through one dot per step */
+  .outline-steps {
+    li { @apply relative border-l-2 border-line pb-5 pl-6 last:border-transparent last:pb-0; }
+    li::before { @apply absolute top-1.5 -left-[0.4375rem] size-3 rounded-full bg-accent; content: ""; }
+    strong { @apply font-semibold; }
+    p { @apply text-sm text-muted; }
+  }
+
   /* Rendered Markdown */
   .prose {
     @apply max-w-[54ch] leading-relaxed;
