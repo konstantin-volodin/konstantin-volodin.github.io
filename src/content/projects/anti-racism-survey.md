@@ -1,6 +1,6 @@
 ---
 title: "Anti-racism survey"
-summary: "Analysis and dashboard for a survey of more than 9,000 employees."
+summary: "Survey results from more than 9,000 employees, presented to the department's executives."
 started: "2020-12"
 org: "IRCC"
 tools: ["R", "Shiny"]
