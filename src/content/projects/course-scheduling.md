@@ -24,7 +24,7 @@ Planning a year of university classes is a huge puzzle: every class needs a prof
 
 I spent a few sleepless weeks in the summer of 2019 teaching a computer to solve it. It worked. A year of classes, **in minutes**.
 
-Nobody used it. It was hard to put the numbers in, and hard to understand what came out. It also needed Gurobi, a very expensive solver.
+But it was hard to put the numbers in, and hard to understand what came out. It also needed Gurobi, a very expensive solver.
 
 ## Second try: the app
 
