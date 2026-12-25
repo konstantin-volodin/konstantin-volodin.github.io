@@ -4,10 +4,19 @@ summary: "Demand forecasts and an inventory policy for thousands of parts."
 started: "2022-10"
 org: "McGill × CAE"
 tools: ["Python", "StatsForecast", "Power BI"]
+outline:
+  - name: "Demand history"
+    does: "Thousands of aircraft parts, plus outside economic data."
+  - name: "StatsForecast"
+    does: "Compares models and forecasts each part."
+  - name: "Inventory policy"
+    does: "When to reorder, and how much to keep."
+  - name: "Power BI"
+    does: "Dashboards that explain the results."
 image: "./demand-forecasting.png"
 imageAlt: "Dashboards showing safety stock and a demand forecast"
 ---
 
-For our McGill capstone with CAE, we built a pipeline that forecasts demand for thousands of aviation components, choosing between models and bringing in outside economic variables.
+For our McGill capstone with CAE, we forecast demand for **thousands of aircraft parts**, then turned the forecasts into a plan for how many to keep in stock.
 
-We then designed an inventory policy around the forecasts, and Power BI dashboards to explain the results.
+I submitted it twice. The second time, I explained why it mattered.
