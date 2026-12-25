@@ -2,7 +2,7 @@
 title: "Infinite DnD"
 summary: "How much freedom can you give an AI before the world falls apart?"
 org: "Personal"
-started: "2025-11"
+started: "2025"
 updated: "2026-12"
 tools: ["Python", "PydanticAI", "llama.cpp"]
 ---

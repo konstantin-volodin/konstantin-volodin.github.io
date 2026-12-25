@@ -2,7 +2,7 @@
 title: "Homelab"
 summary: "My own cloud for photos, recipes, and books. It works until I use the microwave."
 org: "Personal"
-started: "2026-03"
+started: "2026"
 tools: []
 repo: "https://github.com/konstantin-volodin/infrastructure"
 ---

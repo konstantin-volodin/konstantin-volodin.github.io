@@ -1,7 +1,7 @@
 ---
 title: "Spine surgery scheduling"
 summary: "Scheduling surgeries when future demand is uncertain."
-started: "2020-12"
+started: "2020"
 org: "uOttawa"
 tools: ["Python", "Gurobi", "Linux cluster"]
 image: "./spine-surgery.jpg"
