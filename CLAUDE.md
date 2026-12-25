@@ -38,7 +38,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Colors**: use the tokens in `src/styles/global.css` (`bg-canvas`, `text-content`, `text-muted`, `border-line`, `text-accent`). `.band` and `.panel` override them with the colour of the project's organization (`src/orgs.ts`). They flip in dark mode, so `dark:` is rarely needed.
 - **Dark mode**: `dark` class on `<html>`, set before paint by an inline script in `Page.astro`. Follows the system until toggled; saved in `localStorage` (`kv.colorMode`).
 - **Keyboard**: `src/keyboard.ts`. Up/down (`k`/`j`) and Enter on the home page; left/right (`h`/`l`) and Escape on project pages.
-- **URLs**: `build.format: 'file'` keeps `/valentine` free of a trailing slash. `404.astro` redirects wrong-case URLs and `/resume.pdf`.
+- **URLs**: `build.format: 'file'` keeps `/valentine` free of a trailing slash. `404.astro` redirects wrong-case URLs, trailing slashes and `/resume.pdf`.
+- **Sharing**: `Head.astro` sets the message preview. Projects use their image, other pages `public/og.png`. `/valentine` is hidden from search engines and left out of `sitemap.xml.ts`; keep it that way.
 
 ## Resume / CV (LaTeX)
 

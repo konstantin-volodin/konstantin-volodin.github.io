@@ -6,8 +6,16 @@
 </button>
 
 <script>
+  /** Phone browsers colour their toolbar to match the panel at the top of the page. */
+  function matchToolbar() {
+    const { backgroundColor } = getComputedStyle(document.querySelector('.panel')!);
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = backgroundColor;
+  }
+  matchToolbar();
+
   document.getElementById('theme-toggle')!.addEventListener('click', () => {
     const dark = document.documentElement.classList.toggle('dark');
+    matchToolbar();
     try {
       localStorage.setItem('kv.colorMode', dark ? 'dark' : 'light');
     } catch {}

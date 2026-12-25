@@ -1,18 +1,24 @@
 ---
 import Page from '../components/Page.astro';
+import ProjectList from '../components/ProjectList.astro';
 ---
 
 <Page title="Page not found · Konstantin Volodin" description="Page not found.">
   <Fragment slot="side">
     <h1 class="text-4xl font-semibold">Page not found</h1>
+    <p class="mt-6 text-lg text-muted">Try one of the projects instead.</p>
   </Fragment>
+
+  <ProjectList />
 </Page>
 
 <script is:inline>
-  // GitHub Pages is case-sensitive, so send /CV.pdf to /cv.pdf. /resume.pdf is an old alias.
+  // GitHub Pages is strict about case and trailing slashes, so send /CV.pdf to /cv.pdf and /valentine/ to /valentine.
+  // /resume.pdf is an old alias.
   (function () {
-    var path = location.pathname.toLowerCase();
+    var path = location.pathname.toLowerCase().replace(/\/+$/, '');
     if (path === '/resume.pdf') path = '/cv.pdf';
-    if (path !== location.pathname) location.replace(path);
+    if (path === '/projects') path = '/';
+    if (path !== location.pathname) location.replace(location.origin + path);
   })();
 </script>

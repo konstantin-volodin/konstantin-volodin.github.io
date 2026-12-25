@@ -2,16 +2,33 @@
 interface Props {
   title: string;
   description: string;
+  /** Shown when the page is shared in a message */
+  image?: { src: string; width: number; height: number };
+  /** Keep the page out of search engines */
+  hidden?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, image, hidden } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta property="og:title" content={title} />
+{hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Konstantin Volodin" />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={title.replace(' · Konstantin Volodin', '')} />
 <meta property="og:description" content={description} />
+{image && (
+  <>
+    <meta property="og:image" content={new URL(image.src, Astro.site)} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </>
+)}
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
