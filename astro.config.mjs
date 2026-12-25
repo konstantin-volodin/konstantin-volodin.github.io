@@ -8,5 +8,6 @@ export default defineConfig({
   // Emit valentine.html rather than valentine/index.html, so URLs have no trailing slash.
   build: { format: 'file' },
   integrations: [react()],
+  devToolbar: { enabled: false },
   vite: { plugins: [tailwindcss()] },
 });

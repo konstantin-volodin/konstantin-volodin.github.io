@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* Preloaded in Page.astro. `optional` never swaps fonts after the first paint, so text does not flicker. */
+/* Inlined, so the fonts arrive with the styles and refreshing never shows a fallback font. */
 @font-face {
   font-family: "Hanken Grotesk Variable";
-  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?inline") format("woff2");
   font-weight: 100 900;
-  font-display: optional;
+  font-display: block;
 }
 
 @font-face {
   font-family: "Source Sans 3 Variable";
-  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?inline") format("woff2");
   font-weight: 200 900;
-  font-display: optional;
+  font-display: block;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -99,9 +99,13 @@
   filter: brightness(0.9);
 }
 
-/* Scale the whole design with the screen: 16px on phones, about 20px at 1920px wide */
+/* Scale the whole design with the screen, in steps: `vw` changes slightly when the theme is switched */
 html {
-  font-size: clamp(100%, 62.5% + 0.55vw, 175%);
+  font-size: 100%;
+  @media (width >= 1200px) { font-size: 104%; }
+  @media (width >= 1440px) { font-size: 112%; }
+  @media (width >= 1920px) { font-size: 128%; }
+  @media (width >= 2560px) { font-size: 150%; }
   /* Pages with and without a scrollbar get the same layout width */
   scrollbar-gutter: stable;
 }
@@ -120,7 +124,7 @@ h1, h2, h3 {
 @layer components {
   .link,
   .prose a {
-    @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+    @apply underline decoration-line decoration-2 underline-offset-4 hover:text-accent hover:decoration-accent;
   }
 
   /* Rendered Markdown */
