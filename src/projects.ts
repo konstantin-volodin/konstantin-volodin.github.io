@@ -14,7 +14,6 @@ const ORDER = [
   'spine-surgery',
   'monkey-bridges',
   'anti-racism-survey',
-  'recruitment-targets',
 ];
 
 export const projects = (await getCollection('projects')).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
