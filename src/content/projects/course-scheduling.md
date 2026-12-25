@@ -1,14 +1,39 @@
 ---
 title: "University course scheduling"
-summary: "An optimization model that builds a full timetable for the Telfer School of Management."
+summary: "A solver that turns a month of timetable planning into minutes. It took me three tries."
 started: "2019-05"
 org: "uOttawa"
-tools: ["Python", "Gurobi", "Django", "React"]
+tools: ["Python", "HiGHS", "Gurobi", "Django", "React"]
+outline:
+  - name: "One year of classes"
+    does: "426 sections, 104 professors"
+  - name: "Rules"
+    does: "No clashes, fair workloads, rooms that fit"
+  - name: "HiGHS"
+    does: "826,560 combinations to pick from"
+  - name: "Timetable"
+    does: "One web page"
 repo: "https://github.com/konstantin-volodin/university-course-scheduling"
 image: "./course-scheduling.png"
-imageAlt: "The model formulation beside the scheduling portal and its results"
+imageAlt: "The solved fall timetable: 426 sections, 104 professors, none unscheduled"
 ---
 
-I led a group of students building a model to automate course scheduling at the University of Ottawa's Telfer School of Management.
+Planning a year of university classes is a huge puzzle: every class needs a professor, a room, and a time, and nothing can clash.
 
-It is a mixed-integer program with more than 100 constraints that generates a year-long timetable. Planning went from weeks to hours. A web app lets staff run and compare scenarios.
+## First try: the solver
+
+I spent a few sleepless weeks in the summer of 2019 teaching a computer to solve it. It worked. A year of classes, **in minutes**.
+
+Nobody used it. It was hard to put the numbers in, and hard to understand what came out. It also needed Gurobi, a very expensive solver.
+
+## Second try: the app
+
+So I built a website around it, to make it easy for people to use.
+
+That's how I learned that **deploying things is hard**.
+
+## Third try: delete the app
+
+A few text files replaced the entire website. A free solver replaced the expensive one.
+
+Now anyone can copy it, change the numbers, and run it. **It is done.** Mostly.
