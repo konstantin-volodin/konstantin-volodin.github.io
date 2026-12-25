@@ -35,7 +35,7 @@ const preview = data.image && (await getImage({ src: data.image, width: 1200, ba
           <li><strong>{name}</strong><p>{does}</p></li>
         ))}
       </ol>
-    ) : (
+    ) : data.tools.length > 0 && (
       <p class="mt-6 text-sm text-muted">{data.tools.join(' · ')}</p>
     )}
     <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
