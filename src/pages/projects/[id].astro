@@ -26,10 +26,18 @@ const preview = data.image && (await getImage({ src: data.image, width: 1200, ba
     {next && <link rel="next" href={`/projects/${next}`} />}
   </Fragment>
   <Fragment slot="side">
-    <Meta org={data.org} started={data.started} updated={data.updated} />
+    <Meta org={data.org} started={data.started} />
     <h1 class="mt-3 text-4xl font-semibold text-balance xl:text-5xl">{data.title}</h1>
     <p class="mt-6 max-w-prose text-lg leading-relaxed text-muted">{data.summary}</p>
-    <p class="mt-6 text-sm text-muted">{data.tools.join(' · ')}</p>
+    {data.outline ? (
+      <ol class="outline-steps mt-10">
+        {data.outline.map(({ name, does }) => (
+          <li><strong>{name}</strong><p>{does}</p></li>
+        ))}
+      </ol>
+    ) : (
+      <p class="mt-6 text-sm text-muted">{data.tools.join(' · ')}</p>
+    )}
     <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
       {data.site && <a href={data.site} class="link">Visit site</a>}
       {data.repo && <a href={data.repo} class="link">View code</a>}
@@ -37,9 +45,9 @@ const preview = data.image && (await getImage({ src: data.image, width: 1200, ba
   </Fragment>
 
   <article class="max-w-3xl px-8 py-14 lg:px-16 lg:py-12">
-    <div class="prose"><Content /></div>
     {data.image && (
-      <Image src={data.image} alt={data.imageAlt ?? ''} width={1536} class="mt-14 w-full max-w-[54ch] rounded-lg border border-line" />
+      <Image src={data.image} loading="eager" alt={data.imageAlt ?? ''} width={1536} class="mb-10 w-full max-w-[54ch] rounded-lg border border-line" />
     )}
+    <div class="prose"><Content /></div>
   </article>
 </Page>

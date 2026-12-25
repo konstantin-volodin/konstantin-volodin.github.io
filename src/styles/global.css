@@ -123,6 +123,14 @@ h1, h2, h3 {
     @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
 
+  /* How a project is built: a line through one dot per step */
+  .outline-steps {
+    li { @apply relative border-l-2 border-line pb-5 pl-6 last:border-transparent last:pb-0; }
+    li::before { @apply absolute top-1.5 -left-[0.4375rem] size-3 rounded-full bg-accent; content: ""; }
+    strong { @apply font-semibold; }
+    p { @apply text-sm text-muted; }
+  }
+
   /* Rendered Markdown */
   .prose {
     @apply max-w-[54ch] leading-relaxed;
@@ -143,6 +151,9 @@ h1, h2, h3 {
     .turn p { @apply mt-1 text-xl leading-snug font-semibold; font-family: var(--font-display); font-variant-ligatures: none; }
     .turn s { @apply text-muted decoration-2; text-decoration-color: oklch(0.6 0.2 25); }
     .die { @apply mr-2 inline-grid size-12 place-items-center bg-content text-canvas; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+    figure { @apply my-8; }
+    figcaption { @apply mt-3 text-sm text-muted; }
+    img { @apply rounded-lg border border-line; }
     blockquote { @apply text-2xl leading-snug font-semibold; font-family: var(--font-display); font-variant-ligatures: none; }
     blockquote p + p { @apply mt-2; }
     blockquote p:last-child { @apply mt-3 text-sm font-normal text-muted; font-family: var(--font-sans); }
