@@ -8,16 +8,18 @@ import ThemeToggle from './ThemeToggle.astro';
 interface Props {
   title: string;
   description: string;
+  image?: { src: string; width: number; height: number };
   hue?: number;
   home?: boolean;
 }
-const { title, description, hue, home } = Astro.props;
+const { title, description, image = { src: '/og.png', width: 1200, height: 630 }, hue, home } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Head {title} {description} />
+    <Head {title} {description} {image} />
+    <meta name="theme-color" />
     {[displayFont, sansFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <slot name="head" />
     <script is:inline>
