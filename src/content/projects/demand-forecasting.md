@@ -1,7 +1,7 @@
 ---
 title: "Aircraft parts forecasting"
 summary: "Demand forecasts and an inventory policy for thousands of parts."
-started: "2022-10"
+started: "2022"
 org: "McGill × CAE"
 tools: ["Python", "StatsForecast", "Power BI"]
 image: "./demand-forecasting.png"

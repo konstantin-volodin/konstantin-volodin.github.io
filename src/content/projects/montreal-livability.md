@@ -2,7 +2,7 @@
 title: "Montreal livability"
 summary: "A Dagster pipeline that scored all 512,288 addresses in Montreal. One of them hired me."
 org: "Personal"
-started: "2026-05"
+started: "2026"
 tools: ["Dagster", "H3", "S3", "Folium"]
 outline:
   - name: "Open data"

@@ -9,7 +9,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
-      started: z.string().regex(/^\d{4}(-\d{2})?$/).optional(),
+      started: z.string().regex(/^\d{4}$/).optional(),
       org: z.enum(Object.keys(ORG_HUES) as [Org, ...Org[]]),
       tools: z.array(z.string()),
       /** How it is built, step by step. Shown in the side panel in place of `tools`. */

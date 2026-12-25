@@ -1,7 +1,7 @@
 ---
 title: "University course scheduling"
 summary: "A solver that turns a month of timetable planning into minutes. It took me three tries."
-started: "2019-05"
+started: "2019"
 org: "uOttawa"
 tools: ["Python", "HiGHS", "Gurobi", "Django", "React"]
 outline:

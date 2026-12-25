@@ -1,7 +1,7 @@
 ---
 title: "Monkey Bridges"
 summary: "A site for reporting injured monkeys in Costa Rica, to help keep the next ones safe."
-started: "2022-09"
+started: "2022"
 org: "McGill"
 tools: ["React", "Python", "Google Cloud"]
 site: "https://www.mono-sos.com/"
