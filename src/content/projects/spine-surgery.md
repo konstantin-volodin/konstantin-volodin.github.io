@@ -1,6 +1,6 @@
 ---
-title: "Surgery for patients who aren’t here yet"
-summary: "A model that books spine surgeries today, and leaves room for tomorrow."
+title: "Spine surgery scheduling"
+summary: "4,600 years of simulated surgeries to find a slightly better way to book the operating room."
 started: "2020"
 org: "uOttawa"
 tools: ["Python", "Gurobi", "Linux cluster"]

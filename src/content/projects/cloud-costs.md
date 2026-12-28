@@ -1,6 +1,6 @@
 ---
-title: "Tetris with a cloud bill"
-summary: "We were paying for a lot of things nobody asked for. I found two of them."
+title: "Cutting our cloud bill"
+summary: "30% off our server bill, and 86% off one expensive API."
 started: "2026"
 org: "Local Logic"
 tools: ["Kubernetes", "AWS EC2", "AWS CDK"]
