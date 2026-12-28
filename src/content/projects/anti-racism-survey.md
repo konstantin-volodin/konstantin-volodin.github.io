@@ -1,5 +1,5 @@
 ---
-title: "From a survey to a hiring goal"
+title: "Workplace equity survey"
 summary: "I analyzed a survey about racism at work, then helped figure out how many people to hire."
 started: "2020"
 org: "IRCC"
