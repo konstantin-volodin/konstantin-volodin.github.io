@@ -99,12 +99,14 @@
   filter: brightness(0.9);
 }
 
-/* Scale the whole design with the screen, in steps: `vw` changes slightly when the theme is switched */
+/* Scale the whole design with the screen, in steps under 10% so browser zoom never shrinks text */
 html {
   font-size: 100%;
   @media (width >= 1200px) { font-size: 104%; }
   @media (width >= 1440px) { font-size: 112%; }
+  @media (width >= 1680px) { font-size: 120%; }
   @media (width >= 1920px) { font-size: 128%; }
+  @media (width >= 2240px) { font-size: 138%; }
   @media (width >= 2560px) { font-size: 150%; }
   /* Pages with and without a scrollbar get the same layout width */
   scrollbar-gutter: stable;
