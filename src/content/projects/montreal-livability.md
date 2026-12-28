@@ -24,5 +24,3 @@ I wanted to learn Dagster. So I scored **every address in Montreal** by how clos
 **Le Plateau wins**, with 92.5 out of 100. If you only care about some of those, pick them and the map scores the city again.
 
 But the **best spot in the city** isn't in Le Plateau. It's one small hexagon in Côte-des-Neiges–NDG, with 99.1.
-
-I did learn Dagster.

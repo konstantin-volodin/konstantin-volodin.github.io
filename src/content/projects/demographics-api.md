@@ -16,17 +16,9 @@ tools: ["Dagster", "DuckDB", "AWS Lambda", "AWS S3"]
 
 Canada and the US each had their own pipeline. Now they share **one**, with the same logic, and it's much easier to work with.
 
-## The data team rewrote the engine
+## I put the new engine in the API
 
-<figure class="my-8 grid grid-cols-3 gap-x-7 text-center text-xs leading-normal text-muted">
-<div><svg viewBox="0 0 162 56" class="w-full" aria-hidden="true"><rect x="24" y="1" width="114" height="54" rx="6" class="fill-accent/10 stroke-accent" stroke-width="1.5"/><path d="M31 6.6h100.01M31 13.7h100.01M31 20.9h100.01M31 28.0h100.01M31 35.2h100.01M31 42.3h100.01M31 49.4h100.01" class="stroke-content" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 7.14"/></svg><p class="mt-4"><strong class="mb-1 block font-display text-base text-content">Crowded</strong>The park, says the old engine.</p></div>
-<div><svg viewBox="0 0 162 56" class="w-full" aria-hidden="true"><rect x="24" y="1" width="114" height="54" rx="6" class="fill-accent/10 stroke-accent" stroke-width="1.5"/><path d="M62 20h.01M45 45h.01M82 32h.01" class="stroke-content" stroke-width="3" stroke-linecap="round"/></svg><p class="mt-4"><strong class="mb-1 block font-display text-base text-content">Quiet</strong>The park, says the new one.</p></div>
-<div><svg viewBox="0 0 162 56" class="w-full" aria-hidden="true"><rect x="4" y="3" width="154" height="22" rx="4" class="fill-muted/40"/><rect x="4" y="31" width="3" height="22" rx="4" class="fill-accent"/><text x="12" y="19" font-size="14" font-weight="600" class="fill-content">before</text><text x="15" y="47" font-size="14" font-weight="600" class="fill-content">after</text></svg><p class="mt-4"><strong class="mb-1 block font-display text-base text-content">−99%</strong>People who only lived there on paper.</p></div>
-</figure>
-
-The engine works out who lives where. The old one thought a crowd of people lived in a city park. With the new one, **99%** of them went home.
-
-## I put their engine in the API
+The data team rewrote the engine behind it. The old one thought a crowd lived in a city park, the new one sent **99%** of them home.
 
 <figure class="my-8 grid grid-cols-3 gap-x-7 text-center text-xs leading-normal text-muted">
 <div><svg viewBox="0 0 162 56" class="w-full" aria-hidden="true"><path d="M9 2V54M21 2V54M33 2V54M45 2V54M57 2V54M69 2V54M81 2V54M93 2V54M105 2V54M117 2V54M129 2V54M141 2V54M153 2V54M4 4H158M4 16H158M4 28H158M4 40H158M4 52H158" class="stroke-line" stroke-width="1"/><g transform="translate(42 1) scale(.49)"><path d="M10 82C32 82 44 64 62 58C78 53 96 54 105 60C115 54 117 38 121 25C124 14 134 10 143 14C151 16 155 21 153 26L138 29C137 46 133 66 123 78L123 104H112L109 84L79 86L76 104H65L63 82C46 86 30 90 10 82Z" class="fill-accent/40 stroke-accent" stroke-width="2" stroke-linejoin="round"/><circle cx="142" cy="19" r="1.8" class="fill-content"/></g></svg><p class="mt-4"><strong class="mb-1 block font-display text-base text-content">Any shape</strong>Yes, even a dinosaur.</p></div>
@@ -34,4 +26,4 @@ The engine works out who lives where. The old one thought a crowd of people live
 <div><svg viewBox="0 0 162 56" class="w-full" aria-hidden="true"><rect x="4" y="3" width="154" height="22" rx="4" class="fill-muted/40"/><rect x="4" y="31" width="46" height="22" rx="4" class="fill-accent"/><text x="12" y="19" font-size="14" font-weight="600" class="fill-content">before</text><text x="58" y="47" font-size="14" font-weight="600" class="fill-content">after</text></svg><p class="mt-4"><strong class="mb-1 block font-display text-base text-content">−70%</strong>Time to answer, without the islands.</p></div>
 </figure>
 
-Every question about **Edmonton** used to load the Arctic too. Now it doesn't.
+Along the way, I stopped a question about **Edmonton** from loading the Arctic too. Leaving the islands out made the API **70% faster**.
