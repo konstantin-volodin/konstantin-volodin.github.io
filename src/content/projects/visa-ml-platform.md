@@ -21,5 +21,3 @@ I spent nearly three years on it. It used to run in SPSS, by hand.
 </ol>
 
 It kept growing the whole time: more groups of applicants, a module for the **World Cup**, a connection to a separate model, a redesigned model for high-risk files, and a dashboard along the way.
-
-Nobody presses the buttons anymore.

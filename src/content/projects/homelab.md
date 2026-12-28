@@ -21,8 +21,6 @@ Google yelled at me about my storage. It was all photos. So I built my own cloud
 <figcaption>One small server, running Docker Compose</figcaption>
 </figure>
 
-I can reach it from anywhere, and it updates itself every night.
-
 ## The catch
 
 It shares a breaker with my **microwave**. When both run, the breaker trips, and I need a keyboard and a monitor to bring the server back.
